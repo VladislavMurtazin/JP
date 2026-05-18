@@ -1,0 +1,12 @@
+apiBaseUrl: https://staging-api.payflow.example
+uiBaseUrl: https://staging.payflow.example/recurring
+defaultTimeout: PT45S
+apiTimeout: PT20S
+jwtSecret: ${PAYFLOW_JWT_SECRET}
+jwtIssuer: payflow-staging
+parallelThreads: 4
+headless: true
+zapEnabled: true
+zapHost: zap
+zapPort: 8090
+apiP95ThresholdMs: 500

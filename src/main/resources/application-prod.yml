@@ -1,0 +1,12 @@
+apiBaseUrl: https://api.payflow.example
+uiBaseUrl: https://app.payflow.example/recurring
+defaultTimeout: PT60S
+apiTimeout: PT30S
+jwtSecret: ${PAYFLOW_JWT_SECRET}
+jwtIssuer: payflow-prod
+parallelThreads: 4
+headless: true
+zapEnabled: false
+zapHost: localhost
+zapPort: 8090
+apiP95ThresholdMs: 300

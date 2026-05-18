@@ -1,0 +1,12 @@
+apiBaseUrl: http://localhost:8089
+uiBaseUrl: http://localhost:8089/ui
+defaultTimeout: PT30S
+apiTimeout: PT15S
+jwtSecret: payflow-dev-secret-change-in-ci
+jwtIssuer: payflow-dev
+parallelThreads: 2
+headless: true
+zapEnabled: false
+zapHost: localhost
+zapPort: 8090
+apiP95ThresholdMs: 500
