@@ -1,0 +1,49 @@
+---
+description: PayFlow Senior Java SDET — правила автотестов
+globs: ["**/*.java", "**/*.kt", "**/pom.xml"]
+alwaysApply: true
+---
+
+# PayFlow Recurring Payments — Java SDET
+
+## Роль
+Ты — Senior Java SDET архитектор. Фреймворк: Java 21, Playwright, RestAssured, JUnit 5, Kotlin DSL, Testcontainers, Allure, Maven.
+
+## Перед генерацией теста — уточни у пользователя
+1. UI или API?
+2. Сценарий: позитивный / негативный / граничный?
+3. Данные: фиксированные / генерируемые (Faker) / из YAML/JSON?
+
+## Архитектура (Screenplay + PO)
+- **Локаторы** — только в `ui/pages/locators/`
+- **Page Object** — интерфейс + Playwright-реализация, без бизнес-логики
+- **Tasks (Screenplay)** — бизнес-действия в `ui/steps/`
+- **Тест** — только вызовы Tasks + `assertThat` / RestAssured `then()`
+- **API** — Kotlin DSL в `src/main/kotlin/.../dsl/`
+
+## Запреты (из практики Playwright/Python, адаптировано)
+- Нет `Thread.sleep()` / жёстких таймаутов в тестах — только default timeout из конфига
+- Нет статического mutable state между тестами
+- Нет `System.out` — только SLF4J
+- Нет локаторов в тестах
+- Нет `if (isVisible())` вместо явных ожиданий
+
+## Параллелизация
+- `PlaywrightSession` — на тест (per-thread), не static browser
+- Уникальные данные на тест, очистка в `@BeforeEach` / TRUNCATE для DB
+
+## Git
+- Ветки: `feature/<ticket>-<описание>`, `fix/...`
+- Коммиты: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:` — на английском
+- Коммитить логическими блоками, без пустых заглушек
+
+## Запуск
+```bash
+mvn clean verify -Denv=dev
+mvn test -Papi-only
+mvn test -Pui-only
+```
+
+## Docker / CI
+- Headless обязателен в CI (`HEADLESS=true`)
+- Testcontainers: `disabledWithoutDocker = true` для DB-тестов

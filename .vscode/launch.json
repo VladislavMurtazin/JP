@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug current test",
+      "request": "launch",
+      "mainClass": "",
+      "projectName": "payflow-recurring-tests",
+      "vmArgs": "-Denv=dev -DHEADLESS=false"
+    },
+    {
+      "type": "java",
+      "name": "Maven verify (dev)",
+      "request": "launch",
+      "mainClass": "",
+      "preLaunchTask": "mvn-verify-dev"
+    }
+  ]
+}

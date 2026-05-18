@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <policy>Default Policy</policy>
+  <scanner>
+    <level>MEDIUM</level>
+    <strength>MEDIUM</strength>
+  </scanner>
+  <exclude>
+    <url>.*\.css</url>
+    <url>.*\.png</url>
+  </exclude>
+</configuration>
