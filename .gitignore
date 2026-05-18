@@ -1,0 +1,43 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+allure-results/
+allure-report/
+test-output/
+playwright-report/
+videos/
+screenshots/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/application-local.yml
+
+# Pact
+pacts/
+**/pact.log
+
+# ZAP
+docker/zap/reports/
+
+# Coverage
+.jacoco/
