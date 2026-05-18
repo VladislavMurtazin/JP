@@ -1,6 +1,7 @@
 package com.payflow.qa.integration.db;
 
 import org.flywaydb.core.Flyway;
+import com.payflow.qa.BaseTest;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -12,7 +13,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 @Tag("integration")
 @Testcontainers(disabledWithoutDocker = true)
-public abstract class DbTestBase {
+public abstract class DbTestBase extends BaseTest {
 
   private static final Logger LOG = LoggerFactory.getLogger(DbTestBase.class);
 

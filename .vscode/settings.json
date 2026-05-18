@@ -2,8 +2,16 @@
   "java.configuration.updateBuildConfiguration": "automatic",
   "java.completion.importOrder": ["#", "java", "javax", "com", "org"],
   "java.format.settings.profile": "GoogleStyle",
-  "java.jdt.ls.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.5.11-hotspot",
-  "maven.executable.path": "mvn",
+  "java.jdt.ls.java.home": "${workspaceFolder}\\.tools\\jdk-21",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "${workspaceFolder}\\.tools\\jdk-21",
+      "default": true
+    }
+  ],
+  "maven.executable.path": "${workspaceFolder}\\.tools\\maven\\bin\\mvn.cmd",
+  "maven.terminal.useMavenWrapper": true,
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"

@@ -18,23 +18,23 @@ public class UiFailureExtension implements AfterEachCallback {
         .getExecutionException()
         .ifPresent(
             ex -> {
-              context
-                  .getStore(ExtensionContext.Namespace.GLOBAL)
-                  .get(context.getUniqueId() + ".session", PlaywrightSession.class)
-                  .ifPresent(
-                      session -> {
-                        try {
-                          byte[] png = session.page().screenshot();
-                          Allure.addAttachment(
-                              "failure-screenshot",
-                              "image/png",
-                              new ByteArrayInputStream(png),
-                              "png");
-                          LOG.info("Failure screenshot attached for {}", context.getDisplayName());
-                        } catch (Exception screenshotError) {
-                          LOG.warn("Could not capture screenshot: {}", screenshotError.getMessage());
-                        }
-                      });
+              PlaywrightSession session =
+                  context
+                      .getStore(ExtensionContext.Namespace.GLOBAL)
+                      .get(context.getUniqueId() + ".session", PlaywrightSession.class);
+              if (session != null) {
+                try {
+                  byte[] png = session.page().screenshot();
+                  Allure.addAttachment(
+                      "failure-screenshot",
+                      "image/png",
+                      new ByteArrayInputStream(png),
+                      "png");
+                  LOG.info("Failure screenshot attached for {}", context.getDisplayName());
+                } catch (Exception screenshotError) {
+                  LOG.warn("Could not capture screenshot: {}", screenshotError.getMessage());
+                }
+              }
             });
   }
 

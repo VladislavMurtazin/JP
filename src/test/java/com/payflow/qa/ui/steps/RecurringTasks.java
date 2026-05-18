@@ -12,7 +12,15 @@ public final class RecurringTasks {
   private RecurringTasks() {}
 
   public static void createRecurringPayment(Actor actor, RecurringPaymentData data) {
-    LOG.info("Actor {} creates recurring payment: {}", actor.name(), data);
+    fillAndSubmit(actor, data, true);
+  }
+
+  public static void submitInvalidRecurringPayment(Actor actor, RecurringPaymentData data) {
+    fillAndSubmit(actor, data, false);
+  }
+
+  private static void fillAndSubmit(Actor actor, RecurringPaymentData data, boolean expectSuccess) {
+    LOG.info("Actor {} fills recurring form: {}", actor.name(), data);
     var page = actor.recurringPage();
     page.open();
     page.fillAmount(data.amount());
@@ -20,6 +28,9 @@ public final class RecurringTasks {
     page.fillStartDate(data.startDate());
     page.fillDayOfMonth(data.dayOfMonth());
     page.submit();
+    if (expectSuccess) {
+      page.waitForSuccess();
+    }
   }
 
   public static void openForm(Actor actor) {
@@ -29,5 +40,6 @@ public final class RecurringTasks {
   public static void submitEmptyForm(Actor actor) {
     actor.recurringPage().open();
     actor.recurringPage().submit();
+    // no waitForSuccess — expects validation errors
   }
 }

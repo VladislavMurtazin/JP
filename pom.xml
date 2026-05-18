@@ -30,6 +30,8 @@
     <awaitility.version>4.2.2</awaitility.version>
     <json-schema-validator.version>5.5.0</json-schema-validator.version>
     <jacoco.version>0.8.12</jacoco.version>
+    <otel.version>1.44.1</otel.version>
+    <sonar.version>4.0.0.4121</sonar.version>
     <surefire.parallel>2</surefire.parallel>
     <env>dev</env>
   </properties>
@@ -86,6 +88,12 @@
         <groups>security</groups>
       </properties>
     </profile>
+    <profile>
+      <id>e2e-only</id>
+      <properties>
+        <groups>e2e</groups>
+      </properties>
+    </profile>
   </profiles>
 
   <dependencies>
@@ -120,7 +128,12 @@
       <version>${kotlin.version}</version>
     </dependency>
 
-    <!-- JUnit 5 -->
+    <!-- JUnit 5 (API for extensions in main; engine in test) -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <version>${junit.version}</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
@@ -241,7 +254,6 @@
       <groupId>org.awaitility</groupId>
       <artifactId>awaitility</artifactId>
       <version>${awaitility.version}</version>
-      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.assertj</groupId>
@@ -255,6 +267,23 @@
       <groupId>com.auth0</groupId>
       <artifactId>java-jwt</artifactId>
       <version>4.4.0</version>
+    </dependency>
+
+    <!-- OpenTelemetry / Jaeger -->
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-api</artifactId>
+      <version>${otel.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-sdk</artifactId>
+      <version>${otel.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-exporter-otlp</artifactId>
+      <version>${otel.version}</version>
     </dependency>
   </dependencies>
 
@@ -355,6 +384,21 @@
             </goals>
           </execution>
         </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.sonarsource.scanner.maven</groupId>
+        <artifactId>sonar-maven-plugin</artifactId>
+        <version>${sonar.version}</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <mainClass>com.microsoft.playwright.CLI</mainClass>
+        </configuration>
       </plugin>
     </plugins>
   </build>

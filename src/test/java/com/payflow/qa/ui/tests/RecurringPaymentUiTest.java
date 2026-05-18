@@ -3,7 +3,8 @@ package com.payflow.qa.ui.tests;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 import com.payflow.qa.BaseTest;
-import com.payflow.qa.support.WireMockSupport;
+import com.payflow.qa.config.SutBootstrap;
+import com.payflow.qa.testit.TmsLink;
 import com.payflow.qa.ui.model.RecurringPaymentData;
 import com.payflow.qa.ui.steps.Actor;
 import com.payflow.qa.ui.steps.RecurringTasks;
@@ -24,15 +25,15 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 @Epic("Recurring Payments")
 @Feature("UI")
 @Tag("ui")
-@Execution(ExecutionMode.CONCURRENT)
+@Execution(ExecutionMode.SAME_THREAD)
 class RecurringPaymentUiTest extends BaseTest {
 
   private PlaywrightSession session;
   private Actor merchant;
 
   @BeforeAll
-  static void startMock() {
-    WireMockSupport.start();
+  static void startSut() {
+    SutBootstrap.ensureStarted();
   }
 
   @BeforeEach
@@ -49,6 +50,7 @@ class RecurringPaymentUiTest extends BaseTest {
   }
 
   @Test
+  @TmsLink("TC-RP-101")
   @Story("Create subscription")
   @DisplayName("Merchant can create monthly recurring payment")
   void merchantCanCreateMonthlyRecurringPayment() {
@@ -60,7 +62,7 @@ class RecurringPaymentUiTest extends BaseTest {
   @Story("Validation")
   @DisplayName("Shows error when amount is negative")
   void showsErrorWhenAmountIsNegative() {
-    RecurringTasks.createRecurringPayment(
+    RecurringTasks.submitInvalidRecurringPayment(
         merchant, new RecurringPaymentData("-10", "RUB", "2026-06-15", "15"));
     assertThat(merchant.recurringPage().errorBanner()).isVisible();
     assertThat(merchant.recurringPage().errorBanner()).containsText("positive");
@@ -70,7 +72,7 @@ class RecurringPaymentUiTest extends BaseTest {
   @Story("Validation")
   @DisplayName("Shows error when start date is invalid")
   void showsErrorWhenStartDateInvalid() {
-    RecurringTasks.createRecurringPayment(
+    RecurringTasks.submitInvalidRecurringPayment(
         merchant, new RecurringPaymentData("50", "RUB", "2019-01-01", "15"));
     assertThat(merchant.recurringPage().errorBanner()).isVisible();
     assertThat(merchant.recurringPage().errorBanner()).containsText("Invalid start date");
@@ -91,7 +93,8 @@ class RecurringPaymentUiTest extends BaseTest {
   void listWithManyItemsDoesNotBlockUi() {
     merchant.recurringPage().open();
     long start = System.currentTimeMillis();
-    assertThat(merchant.rawPage().locator("[data-testid='subscription-list'] li")).hasCount(120);
+    assertThat(merchant.rawPage().locator("[data-testid='subscription-list'] li"))
+        .hasCount(120, new com.microsoft.playwright.assertions.LocatorAssertions.HasCountOptions().setTimeout(15_000));
     long elapsed = System.currentTimeMillis() - start;
     Allure.parameter("listLoadMs", elapsed);
     org.assertj.core.api.Assertions.assertThat(elapsed).isLessThan(5000L);

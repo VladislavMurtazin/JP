@@ -2,7 +2,6 @@ package com.payflow.qa.ui.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.LoadState;
 import com.payflow.qa.config.AppConfig;
 import com.payflow.qa.ui.pages.locators.RecurringFormLocators;
 import java.time.Duration;
@@ -21,6 +20,8 @@ public interface RecurringPaymentPage {
   void fillDayOfMonth(String day);
 
   void submit();
+
+  void waitForSuccess();
 
   Locator pageTitle();
 

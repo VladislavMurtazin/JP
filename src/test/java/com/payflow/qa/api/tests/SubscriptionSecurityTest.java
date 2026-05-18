@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.equalTo;
 
 import com.payflow.qa.BaseTest;
 import com.payflow.qa.security.JwtTokenFactory;
+import com.payflow.qa.config.SutBootstrap;
 import com.payflow.qa.support.WireMockSupport;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -23,8 +24,8 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 class SubscriptionSecurityTest extends BaseTest {
 
   @BeforeAll
-  static void startMock() {
-    WireMockSupport.start();
+  static void startSut() {
+    SutBootstrap.ensureStarted();
   }
 
   @Test

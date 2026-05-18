@@ -1,3 +1,4 @@
+useMockSut: false
 apiBaseUrl: https://api.payflow.example
 uiBaseUrl: https://app.payflow.example/recurring
 defaultTimeout: PT60S

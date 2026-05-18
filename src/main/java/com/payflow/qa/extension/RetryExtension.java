@@ -17,7 +17,7 @@ public class RetryExtension implements InvocationInterceptor {
       ReflectiveInvocationContext<Method> context,
       ExtensionContext extensionContext)
       throws Throwable {
-    Retry retry = context.getRequiredTestMethod().getAnnotation(Retry.class);
+    Retry retry = extensionContext.getRequiredTestMethod().getAnnotation(Retry.class);
     if (retry == null) {
       invocation.proceed();
       return;

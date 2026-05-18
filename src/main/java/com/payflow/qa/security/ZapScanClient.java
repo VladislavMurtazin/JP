@@ -5,6 +5,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,5 +50,24 @@ public class ZapScanClient {
             .GET()
             .build();
     httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+  }
+
+  public boolean isSpiderComplete() {
+    try {
+      HttpRequest request =
+          HttpRequest.newBuilder(URI.create(baseUrl + "/JSON/spider/view/status/")).GET().build();
+      HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+      return response.body() != null && response.body().contains("\"status\":\"100\"");
+    } catch (Exception e) {
+      LOG.debug("Spider status check failed: {}", e.getMessage());
+      return false;
+    }
+  }
+
+  public void downloadHtmlReport(Path target) throws Exception {
+    HttpRequest request =
+        HttpRequest.newBuilder(URI.create(baseUrl + "/OTHER/core/other/htmlreport/")).GET().build();
+    HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+    Files.writeString(target, response.body() != null ? response.body() : "<html><body>empty</body></html>");
   }
 }

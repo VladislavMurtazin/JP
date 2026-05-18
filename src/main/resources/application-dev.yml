@@ -1,3 +1,4 @@
+useMockSut: true
 apiBaseUrl: http://localhost:8089
 uiBaseUrl: http://localhost:8089/ui
 defaultTimeout: PT30S
@@ -10,3 +11,6 @@ zapEnabled: false
 zapHost: localhost
 zapPort: 8090
 apiP95ThresholdMs: 500
+testitBaseUrl: https://demo.testit.software
+testitProjectId: payflow-recurring
+otelExporterEndpoint: none

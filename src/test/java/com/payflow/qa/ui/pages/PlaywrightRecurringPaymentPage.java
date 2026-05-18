@@ -2,7 +2,7 @@ package com.payflow.qa.ui.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitUntilState;
 import com.payflow.qa.config.AppConfig;
 import com.payflow.qa.ui.pages.locators.RecurringFormLocators;
 import java.time.Duration;
@@ -27,13 +27,15 @@ public class PlaywrightRecurringPaymentPage implements RecurringPaymentPage {
   public void open() {
     String url = AppConfig.getInstance().getUiBaseUrl();
     LOG.info("Opening recurring form: {}", url);
-    page.navigate(url, new Page.NavigateOptions().setWaitUntil(LoadState.DOMCONTENTLOADED));
+    page.navigate(url, new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
     page.locator(RecurringFormLocators.FORM).waitFor();
   }
 
   @Override
   public void fillAmount(String amount) {
-    page.locator(RecurringFormLocators.AMOUNT_INPUT).fill(amount);
+    var input = page.locator(RecurringFormLocators.AMOUNT_INPUT);
+    input.fill(amount);
+    input.blur();
   }
 
   @Override
@@ -43,17 +45,27 @@ public class PlaywrightRecurringPaymentPage implements RecurringPaymentPage {
 
   @Override
   public void fillStartDate(String isoDate) {
-    page.locator(RecurringFormLocators.START_DATE_INPUT).fill(isoDate);
+    var input = page.locator(RecurringFormLocators.START_DATE_INPUT);
+    input.fill(isoDate);
+    input.blur();
   }
 
   @Override
   public void fillDayOfMonth(String day) {
-    page.locator(RecurringFormLocators.DAY_INPUT).fill(day);
+    var input = page.locator(RecurringFormLocators.DAY_INPUT);
+    input.fill(day);
+    input.blur();
   }
 
   @Override
   public void submit() {
     page.locator(RecurringFormLocators.SUBMIT_BUTTON).click();
+  }
+
+  public void waitForSuccess() {
+    page.locator(RecurringFormLocators.PAGE_TITLE)
+        .filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText("created"))
+        .waitFor();
   }
 
   @Override

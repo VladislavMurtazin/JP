@@ -4,6 +4,7 @@ import com.payflow.qa.dsl.SchedulePeriod
 import com.payflow.qa.dsl.createRecurringSubscription
 import com.payflow.qa.dsl.createRecurringSubscriptionAndPost
 import com.payflow.qa.security.JwtTokenFactory
+import com.payflow.qa.config.SutBootstrap
 import com.payflow.qa.support.WireMockSupport
 import io.qameta.allure.Epic
 import io.qameta.allure.Feature
@@ -28,8 +29,8 @@ class SubscriptionApiTest {
     companion object {
         @JvmStatic
         @BeforeAll
-        fun startMock() {
-            WireMockSupport.start()
+        fun startSut() {
+            SutBootstrap.ensureStarted()
         }
     }
 

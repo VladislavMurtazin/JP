@@ -32,6 +32,11 @@ public final class AppConfig {
   private String zapHost;
   private int zapPort;
   private long apiP95ThresholdMs;
+  private boolean useMockSut = true;
+  private String testitBaseUrl;
+  private String testitProjectId;
+  private String otelExporterEndpoint;
+  private String jdbcUrl;
 
   private AppConfig() {}
 
@@ -63,8 +68,9 @@ public final class AppConfig {
       AppConfig config = MAPPER.readValue(in, AppConfig.class);
       config.applyEnvOverrides();
       LOG.info(
-          "Config loaded: env={}, api={}, ui={}, headless={}",
+          "Config loaded: env={}, mockSut={}, api={}, ui={}, headless={}",
           env,
+          config.useMockSut,
           config.apiBaseUrl,
           config.uiBaseUrl,
           config.headless);
@@ -84,6 +90,39 @@ public final class AppConfig {
     if (System.getenv("HEADLESS") != null) {
       headless = Boolean.parseBoolean(System.getenv("HEADLESS"));
     }
+    if (System.getenv("PAYFLOW_USE_MOCK") != null) {
+      useMockSut = Boolean.parseBoolean(System.getenv("PAYFLOW_USE_MOCK"));
+    }
+    if (System.getenv("PAYFLOW_DB_URL") != null) {
+      jdbcUrl = System.getenv("PAYFLOW_DB_URL");
+    }
+    if (System.getenv("OTEL_EXPORTER_OTLP_ENDPOINT") != null) {
+      otelExporterEndpoint = System.getenv("OTEL_EXPORTER_OTLP_ENDPOINT");
+    }
+  }
+
+  public String getEnvName() {
+    return ProfileManager.currentEnv();
+  }
+
+  public boolean isUseMockSut() {
+    return useMockSut;
+  }
+
+  public String getTestitBaseUrl() {
+    return testitBaseUrl;
+  }
+
+  public String getTestitProjectId() {
+    return testitProjectId != null ? testitProjectId : "payflow-recurring";
+  }
+
+  public String getOtelExporterEndpoint() {
+    return otelExporterEndpoint;
+  }
+
+  public String getJdbcUrl() {
+    return jdbcUrl;
   }
 
   public String getBaseUrl() {
@@ -188,5 +227,25 @@ public final class AppConfig {
 
   public void setApiP95ThresholdMs(long apiP95ThresholdMs) {
     this.apiP95ThresholdMs = apiP95ThresholdMs;
+  }
+
+  public void setUseMockSut(boolean useMockSut) {
+    this.useMockSut = useMockSut;
+  }
+
+  public void setTestitBaseUrl(String testitBaseUrl) {
+    this.testitBaseUrl = testitBaseUrl;
+  }
+
+  public void setTestitProjectId(String testitProjectId) {
+    this.testitProjectId = testitProjectId;
+  }
+
+  public void setOtelExporterEndpoint(String otelExporterEndpoint) {
+    this.otelExporterEndpoint = otelExporterEndpoint;
+  }
+
+  public void setJdbcUrl(String jdbcUrl) {
+    this.jdbcUrl = jdbcUrl;
   }
 }

@@ -1,5 +1,6 @@
 package com.payflow.qa.support;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.absent;
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.delete;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
@@ -103,6 +104,16 @@ public final class WireMockSupport {
                     .withHeader("Content-Type", "application/json")
                     .withBody(buildSubscriptionList(120))));
 
+    server.stubFor(
+        get(urlEqualTo("/api/v1/subscriptions"))
+            .atPriority(10)
+            .willReturn(
+                aResponse()
+                    .withStatus(200)
+                    .withHeader("Content-Type", "application/json")
+                    .withHeader("Access-Control-Allow-Origin", "*")
+                    .withBody(buildSubscriptionList(120))));
+
     // IDOR: user_b cannot access user_a subscription
     server.stubFor(
         get(urlEqualTo("/api/v1/subscriptions/sub_foreign"))
@@ -128,7 +139,7 @@ public final class WireMockSupport {
 
     server.stubFor(
         post(urlEqualTo("/api/v1/subscriptions"))
-            .withoutHeader("Authorization")
+            .withHeader("Authorization", absent())
             .atPriority(1)
             .willReturn(aResponse().withStatus(401).withBody("{\"error\":\"UNAUTHORIZED\"}")));
   }
@@ -163,25 +174,24 @@ public final class WireMockSupport {
             </select></label>
             <label>Start date <input name="startDate" type="date" data-testid="start-date-input" /></label>
             <label>Day of month <input name="dayOfMonth" type="number" min="1" max="28" data-testid="day-input" /></label>
-            <button type="submit" data-testid="submit-btn">Create subscription</button>
+            <button type="button" data-testid="submit-btn">Create subscription</button>
           </form>
           <div data-testid="error-banner" role="alert" hidden></div>
           <ul data-testid="subscription-list"></ul>
           <script>
             const form = document.getElementById('recurring-form');
             const errorBanner = document.querySelector('[data-testid="error-banner"]');
-            form.addEventListener('submit', (e) => {
-              e.preventDefault();
+            document.querySelector('[data-testid="submit-btn"]').addEventListener('click', () => {
               errorBanner.hidden = true;
               const amount = parseFloat(form.amount.value);
               const startDate = form.startDate.value;
               const day = parseInt(form.dayOfMonth.value, 10);
               const errors = [];
-              if (!form.amount.value) errors.push('Amount is required');
-              if (amount < 0) errors.push('Amount must be positive');
+              if (!String(form.amount.value || '').trim()) errors.push('Amount is required');
+              if (Number.isNaN(amount) || amount < 0) errors.push('Amount must be positive');
               if (!startDate) errors.push('Start date is required');
-              if (startDate && new Date(startDate) < new Date('2020-01-01')) errors.push('Invalid start date');
-              if (!form.dayOfMonth.value) errors.push('Day is required');
+              if (startDate && new Date(startDate + 'T00:00:00') < new Date('2020-01-01')) errors.push('Invalid start date');
+              if (!String(form.dayOfMonth.value || '').trim()) errors.push('Day is required');
               if (errors.length) {
                 errorBanner.textContent = errors.join('; ');
                 errorBanner.hidden = false;

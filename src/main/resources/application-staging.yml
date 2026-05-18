@@ -1,5 +1,7 @@
+useMockSut: false
 apiBaseUrl: https://staging-api.payflow.example
 uiBaseUrl: https://staging.payflow.example/recurring
+jdbcUrl: jdbc:postgresql://staging-db.payflow.example:5432/payflow
 defaultTimeout: PT45S
 apiTimeout: PT20S
 jwtSecret: ${PAYFLOW_JWT_SECRET}
@@ -10,3 +12,6 @@ zapEnabled: true
 zapHost: zap
 zapPort: 8090
 apiP95ThresholdMs: 500
+testitBaseUrl: https://testit.payflow.example
+testitProjectId: payflow-recurring
+otelExporterEndpoint: http://jaeger-collector:4317

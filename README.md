@@ -18,21 +18,44 @@ Senior-level automation framework for the **Recurring Payments** module (FinTech
 
 ## Prerequisites
 
-1. **JDK 21** — `java -version` → `21.x`
-2. **Maven 3.9+** — `mvn -v`
-3. **Playwright browsers:**
-   ```bash
-   mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
-   ```
-4. **Docker** (optional) — for Testcontainers DB tests and full compose stack
+### Windows (автоустановка, без winget)
 
-> **Note:** Local mock SUT (WireMock) runs in-process — no external PayFlow deployment required for `dev`.
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+```
+
+Скрипт скачает в `.tools/`: **JDK 21 (Temurin)**, **Maven 3.9.9**, **Maven Wrapper**, установит Playwright и прогонит smoke API-тестов.
+
+Дальше используйте только wrapper:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+### Вручную
+
+1. **JDK 21** — `java -version` → `21.x`
+2. **Maven 3.9+** или `mvnw` / `mvnw.cmd`
+3. **Playwright:** `mvnw exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args=install`
+4. **Docker** (optional) — Testcontainers DB + E2E
+
+> **Note:** `dev` → WireMock mock SUT. `staging` → реальные URL из YAML (`useMockSut: false`).
+
+## Интеграции
+
+| Фича | Как включить |
+|------|----------------|
+| **TestIT TMS** | `TESTIT_URL`, `TESTIT_PRIVATE_TOKEN`, аннотация `@TmsLink("TC-RP-101")` |
+| **Jaeger traces** | `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317` (или `none` чтобы отключить) |
+| **Staging SUT** | `mvnw test -Pstaging -Denv=staging` + `PAYFLOW_USE_MOCK=false` |
+| **SonarQube** | `mvnw sonar:sonar -Dsonar.token=$SONAR_TOKEN` |
+| **ZAP scan** | `RUN_ZAP_SCAN=true mvnw test -Dtest=ZapBaselineCiTest` |
 
 ## Quick start
 
 ```bash
 # Default profile: dev (WireMock on random port)
-mvn clean verify
+./mvnw clean verify
 
 # By tag
 mvn test -Papi-only
