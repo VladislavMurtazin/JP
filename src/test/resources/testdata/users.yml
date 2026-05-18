@@ -1,0 +1,9 @@
+validUser:
+  id: user_a
+  email: merchant-a@payflow.example
+  merchantId: MERCHANT_123
+
+invalidUser:
+  id: user_blocked
+  email: blocked@payflow.example
+  merchantId: MERCHANT_BLOCKED
