@@ -15,8 +15,13 @@ public final class OpenTelemetryBootstrap {
 
   private static final Logger LOG = LoggerFactory.getLogger(OpenTelemetryBootstrap.class);
   private static volatile boolean initialized;
+  private static volatile boolean enabled;
 
   private OpenTelemetryBootstrap() {}
+
+  public static boolean isEnabled() {
+    return enabled;
+  }
 
   public static void init() {
     if (initialized) {
@@ -31,6 +36,7 @@ public final class OpenTelemetryBootstrap {
           || endpoint.isBlank()
           || "none".equalsIgnoreCase(endpoint.trim())) {
         LOG.info("OpenTelemetry exporter disabled");
+        enabled = false;
         initialized = true;
         return;
       }
@@ -57,6 +63,7 @@ public final class OpenTelemetryBootstrap {
 
       Runtime.getRuntime().addShutdownHook(new Thread(sdk::close));
       LOG.info("OpenTelemetry OTLP exporter -> {}", endpoint);
+      enabled = true;
       initialized = true;
     }
   }
