@@ -118,7 +118,11 @@ public final class WireMockSupport {
     server.stubFor(
         get(urlEqualTo("/api/v1/subscriptions/sub_foreign"))
             .withHeader("Authorization", matching("Bearer .*"))
-            .willReturn(aResponse().withStatus(403).withBody("{\"error\":\"FORBIDDEN\"}")));
+            .willReturn(
+                aResponse()
+                    .withStatus(403)
+                    .withHeader("Content-Type", "application/json")
+                    .withBody("{\"error\":\"FORBIDDEN\"}")));
 
     server.stubFor(
         post(urlEqualTo("/api/v1/subscriptions"))
@@ -127,6 +131,7 @@ public final class WireMockSupport {
             .willReturn(
                 aResponse()
                     .withStatus(400)
+                    .withHeader("Content-Type", "application/json")
                     .withBody("{\"error\":\"INVALID_AMOUNT\"}")));
 
     server.stubFor(
@@ -141,7 +146,11 @@ public final class WireMockSupport {
         post(urlEqualTo("/api/v1/subscriptions"))
             .withHeader("Authorization", absent())
             .atPriority(1)
-            .willReturn(aResponse().withStatus(401).withBody("{\"error\":\"UNAUTHORIZED\"}")));
+            .willReturn(
+                aResponse()
+                    .withStatus(401)
+                    .withHeader("Content-Type", "application/json")
+                    .withBody("{\"error\":\"UNAUTHORIZED\"}")));
   }
 
   private static String buildSubscriptionList(int count) {

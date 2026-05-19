@@ -6,9 +6,10 @@ import au.com.dius.pact.consumer.MockServer;
 import au.com.dius.pact.consumer.dsl.PactDslWithProvider;
 import au.com.dius.pact.consumer.junit5.PactConsumerTestExt;
 import au.com.dius.pact.consumer.junit5.PactTestFor;
-import au.com.dius.pact.core.model.RequestResponsePact;
+import au.com.dius.pact.core.model.V4Pact;
 import au.com.dius.pact.core.model.annotations.Pact;
 import io.restassured.RestAssured;
+import java.util.Map;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +19,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 class CreateSubscriptionPactTest {
 
   @Pact(consumer = "payflow-recurring-ui", provider = "payflow-subscription-api")
-  RequestResponsePact createSubscriptionPact(PactDslWithProvider builder) {
+  V4Pact createSubscriptionPact(PactDslWithProvider builder) {
     return builder
         .given("merchant is authenticated")
         .uponReceiving("create recurring subscription")
@@ -31,8 +32,9 @@ class CreateSubscriptionPactTest {
             """)
         .willRespondWith()
         .status(201)
+        .headers(Map.of("Content-Type", "application/json"))
         .body("{\"id\":\"sub_pact_1\",\"status\":\"ACTIVE\"}")
-        .toPact();
+        .toPact(V4Pact.class);
   }
 
   @Test

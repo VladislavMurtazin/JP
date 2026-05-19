@@ -1,6 +1,6 @@
 # PayFlow Recurring Payments — Test Framework
 
-Senior-level automation framework for the **Recurring Payments** module (FinTech PayFlow).
+Automation framework for the **Recurring Payments** module (FinTech PayFlow).
 
 **Repository:** [github.com/VladislavMurtazin/JP](https://github.com/VladislavMurtazin/JP)
 

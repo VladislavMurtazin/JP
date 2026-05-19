@@ -14,12 +14,18 @@ public class TracingExtension implements BeforeEachCallback, AfterEachCallback {
 
   @Override
   public void beforeEach(ExtensionContext context) {
+    if (!OpenTelemetryBootstrap.isEnabled()) {
+      return;
+    }
     Span span = TraceContext.startTestSpan(context.getDisplayName());
     LOG.info("Trace started: traceId={}", span.getSpanContext().getTraceId());
   }
 
   @Override
   public void afterEach(ExtensionContext context) {
+    if (!OpenTelemetryBootstrap.isEnabled()) {
+      return;
+    }
     boolean failed = context.getExecutionException().isPresent();
     TraceContext.endCurrentSpan(failed);
   }

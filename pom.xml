@@ -9,7 +9,7 @@
   <version>1.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>PayFlow Recurring Payments Test Framework</name>
-  <description>Senior SDET automation framework for PayFlow recurring payments module</description>
+  <description>Automation framework for PayFlow recurring payments module</description>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
